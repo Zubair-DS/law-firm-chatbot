@@ -1,0 +1,78 @@
+[
+  {
+    "name": "SCM_DO_BUILD_DURING_DEPLOYMENT",
+    "value": "true"
+  },
+  {
+    "name": "AZURE_STORAGE_ACCOUNT_NAME",
+    "value": "stintegrationportalmvp"
+  },
+  {
+    "name": "AZURE_STORAGE_ACCOUNT_KEY",
+    "value": "your_storage_key_here"
+  },
+  {
+    "name": "AZURE_BLOB_CONTAINER_NAME",
+    "value": "documents"
+  },
+  {
+    "name": "AZURE_OPENAI_ENDPOINT",
+    "value": "https://integration-portal-mvp-openai.openai.azure.com/"
+  },
+  {
+    "name": "AZURE_OPENAI_API_KEY",
+    "value": "your_openai_key_here"
+  },
+  {
+    "name": "AZURE_OPENAI_API_VERSION",
+    "value": "2024-12-01-preview"
+  },
+  {
+    "name": "AZURE_OPENAI_CHAT_DEPLOYMENT",
+    "value": "gpt-4o-mini"
+  },
+  {
+    "name": "AZURE_OPENAI_EMBEDDING_DEPLOYMENT",
+    "value": "text-embedding-3-small"
+  },
+  {
+    "name": "AZURE_SEARCH_SERVICE_NAME",
+    "value": "integration-portal-mvp-search"
+  },
+  {
+    "name": "AZURE_SEARCH_ADMIN_KEY",
+    "value": "your_search_key_here"
+  },
+  {
+    "name": "AZURE_SEARCH_ENDPOINT",
+    "value": "https://integration-portal-mvp-search.search.windows.net"
+  },
+  {
+    "name": "AZURE_SEARCH_INDEX_NAME",
+    "value": "law-firm-documents"
+  },
+  {
+    "name": "AZURE_SPEECH_KEY",
+    "value": "REDACTED_REPLACE_ME"
+  },
+  {
+    "name": "AZURE_SPEECH_ENDPOINT",
+    "value": "https://eastus.api.cognitive.microsoft.com/"
+  },
+  {
+    "name": "AZURE_SPEECH_REGION",
+    "value": "eastus"
+  },
+  {
+    "name": "API_KEY",
+    "value": "your_secure_api_key_here"
+  },
+  {
+    "name": "ENVIRONMENT",
+    "value": "production"
+  },
+  {
+    "name": "LOG_LEVEL",
+    "value": "INFO"
+  }
+]

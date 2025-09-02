@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Law Firm Chatbot - Professional Legal Document Assistant">
+    <meta name="author" content="Law Firm Chatbot Team">
+    
+    <title>{% block title %}Law Firm Chatbot{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/css/main.css">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/static/js/main.js" as="script">
+    
+    <!-- Meta tags for PWA (Progressive Web App) support -->
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Law Firm Chatbot">
+</head>
+<body>
+    <!-- Skip Navigation for Accessibility -->
+    <a href="#main-content" class="sr-only sr-only-focusable">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">⚖️</div>
+                <div class="logo-text">Law Firm Chatbot</div>
+            </div>
+            
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="/admin" {% if request.url.path == "/admin" %}class="active"{% endif %}>
+                    📊 Admin Dashboard
+                </a>
+                <a href="/chat" {% if request.url.path == "/chat" %}class="active"{% endif %}>
+                    💬 Chat Interface
+                </a>
+                <a href="/docs" target="_blank" rel="noopener">
+                    📖 API Docs
+                </a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <p>&copy; 2025 Law Firm Chatbot. Professional Legal Document Assistant.</p>
+                </div>
+                <div class="col-auto">
+                    <div style="display: flex; gap: var(--spacing-md); font-size: 0.875rem; color: var(--text-secondary);">
+                        <span>Version 1.0.0</span>
+                        <span>•</span>
+                        <span>Phase 3: Frontend Integration</span>
+                        <span>•</span>
+                        <a href="/api/v1/health" style="color: var(--text-secondary);">System Health</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    ">
+        <div style="text-align: center;">
+            <div class="spinner" style="width: 40px; height: 40px; margin-bottom: var(--spacing-md);"></div>
+            <div>Processing...</div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Service Worker Registration (for PWA features) -->
+    <script>
+        // Register service worker for offline functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/js/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+        
+        // Global error handling
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+            
+            // Show user-friendly error message
+            if (window.LawFirmChatbot && window.LawFirmChatbot.Utils) {
+                window.LawFirmChatbot.Utils.showNotification(
+                    'An unexpected error occurred. Please refresh the page.',
+                    'error'
+                );
+            }
+        });
+        
+        // Unhandled promise rejection handling
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Unhandled promise rejection:', e.reason);
+            
+            if (window.LawFirmChatbot && window.LawFirmChatbot.Utils) {
+                window.LawFirmChatbot.Utils.showNotification(
+                    'A network error occurred. Please check your connection.',
+                    'error'
+                );
+            }
+        });
+        
+        // Initialize global loading functions
+        window.showLoading = function() {
+            document.getElementById('loading-overlay').style.display = 'flex';
+        };
+        
+        window.hideLoading = function() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        };
+        
+        // Configure API key (in production, this should come from a secure source)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Try to get API key from meta tag or localStorage
+            const apiKeyMeta = document.querySelector('meta[name="api-key"]');
+            if (apiKeyMeta && window.LawFirmChatbot) {
+                window.LawFirmChatbot.CONFIG.API_KEY = apiKeyMeta.content;
+            }
+        });
+    </script>
+    
+    <!-- Schema.org structured data for better SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Law Firm Chatbot",
+        "description": "Professional Legal Document Assistant with AI-powered search and voice integration",
+        "applicationCategory": "LegalTechnology",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Document Upload and Processing",
+            "AI-Powered Legal Search",
+            "Voice Integration",
+            "Professional Chat Interface",
+            "Admin Dashboard"
+        ]
+    }
+    </script>
+</body>
+</html>

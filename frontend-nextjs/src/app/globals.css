@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simplified globals to resolve Tailwind @apply errors */
+html, body { padding:0; margin:0; font-family: Inter, system-ui, sans-serif; }
+body { background:#ffffff; color:#1f2937; }
+* { box-sizing:border-box; }
+
+/* ---------------------------------------------
+	 Legal Design System (plain CSS version)
+	 Replaces Tailwind @apply with raw properties
+---------------------------------------------- */
+:root {
+	--color-legal-primary: #1e40af;
+	--color-legal-primary-dark: #1e3a8a;
+	--color-legal-accent: #d97706;
+	--color-text-primary: #1f2937;
+	--color-text-secondary: #6b7280;
+	--color-bg-secondary: #f8fafc;
+	--color-bg-tertiary: #f1f5f9;
+	--focus-ring: 0 0 0 2px rgba(30,64,175,0.4);
+}
+
+/* Typography */
+.legal-heading-lg { font-size:1.5rem; line-height:2rem; font-weight:600; letter-spacing:-0.01em; color:var(--color-text-primary); }
+.legal-heading-md { font-size:1.25rem; line-height:1.75rem; font-weight:600; color:var(--color-text-primary); }
+.legal-heading-sm { font-size:1.125rem; line-height:1.5rem; font-weight:600; color:var(--color-text-primary); }
+.legal-heading-xl { font-size:2rem; line-height:2.5rem; font-weight:600; letter-spacing:-0.02em; color:var(--color-text-primary); }
+.legal-body-lg { font-size:1.125rem; line-height:1.75rem; color:var(--color-text-primary); }
+.legal-caption-xs { font-size:0.75rem; line-height:1rem; color:var(--color-text-secondary); }
+.legal-caption, .legal-caption-sm { font-size:0.875rem; line-height:1.25rem; color:var(--color-text-secondary); }
+.legal-body-sm { font-size:1rem; line-height:1.5rem; color:var(--color-text-primary); }
+
+/* Card */
+.legal-card { background:rgba(255,255,255,0.9); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); border:1px solid #e5e7eb; box-shadow:0 1px 2px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04); border-radius:0.75rem; padding:2rem; transition:box-shadow .25s ease, transform .25s ease; }
+.legal-card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+
+/* Inputs */
+.legal-input { width:100%; border:1px solid #d1d5db; background:#fff; border-radius:0.5rem; padding:0.625rem 1rem; font-size:0.875rem; line-height:1.25rem; transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.legal-input:focus { outline:none; border-color:var(--color-legal-primary); box-shadow:var(--focus-ring); }
+.legal-input:disabled { opacity:.6; cursor:not-allowed; }
+
+/* Primary button */
+.btn-legal-primary { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; border:none; border-radius:0.5rem; background:var(--color-legal-primary); color:#fff; font-weight:500; padding:0.625rem 1.25rem; font-size:0.875rem; line-height:1.25rem; box-shadow:0 1px 2px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04); cursor:pointer; transition:background .2s ease, box-shadow .2s ease, transform .15s ease; }
+.btn-legal-primary:hover { background:var(--color-legal-primary-dark); }
+.btn-legal-primary:active { transform:translateY(1px); }
+.btn-legal-primary:focus { outline:none; box-shadow:var(--focus-ring); }
+.btn-legal-primary:disabled { opacity:.6; cursor:not-allowed; }
+
+/* Secondary / Ghost Buttons */
+.btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid #d1d5db; background:#ffffff; color:var(--color-text-primary); font-size:.875rem; font-weight:500; padding:.5rem 1rem; border-radius:.5rem; transition:background .2s ease,border-color .2s ease,color .2s ease; }
+.btn-secondary:hover { background:#f1f5f9; }
+.btn-secondary:focus { outline:none; box-shadow:var(--focus-ring); }
+.btn-secondary:disabled { opacity:.6; cursor:not-allowed; }
+.btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; background:transparent; border:none; color:var(--color-text-secondary); padding:.5rem .75rem; border-radius:.5rem; font-size:.875rem; transition:background .15s ease,color .2s ease; }
+.btn-ghost:hover { background:#f1f5f9; color:var(--color-text-primary); }
+.btn-ghost:focus { outline:none; box-shadow:var(--focus-ring); }
+
+/* Voice button (icon style) */
+.voice-button { display:inline-flex; align-items:center; justify-content:center; width:3rem; height:3rem; border-radius:9999px; background:var(--color-legal-primary); color:#fff; border:none; cursor:pointer; transition:background .2s ease, transform .15s ease; }
+.voice-button:hover { background:var(--color-legal-primary-dark); }
+.voice-button:active { transform:scale(.94); }
+.voice-button:focus { outline:none; box-shadow:var(--focus-ring); }
+
+/* Gradient background helper */
+.login-gradient-bg { background:linear-gradient(135deg,var(--color-bg-secondary),#ffffff 40%, var(--color-bg-tertiary)); }
+
+/* Accent elements */
+.legal-accent-bar { width:3rem; height:0.25rem; border-radius:9999px; background:linear-gradient(to right,var(--color-legal-accent), var(--color-legal-primary)); margin:0.75rem auto 1.25rem; }
+
+/* Animations */
+@keyframes fade-in-up { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:translateY(0);} }
+.animate-fade-in-up { animation:fade-in-up .6s cubic-bezier(.4,.0,.2,1) both; }
